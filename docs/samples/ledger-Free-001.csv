@@ -1,0 +1,22 @@
+time,description,run_or_booking,resource,minutes,credits_per_minute,credits,balance_after
+00:00:00,Credits purchased (East region allowance),,,,,325,325
+00:00:00,Credits purchased (West region allowance),,,,,175,500
+00:59:03,Test run charged,run 218,Windows+Edge,6,2,-12,488
+01:15:36,Test run charged,run 257,Linux+Chrome,7,1,-7,481
+01:26:34,Test run charged,run 308,Linux+Chrome,5,1,-5,476
+03:36:44,Test run charged,run 847,Linux+Chrome,2,1,-2,474
+03:53:53,Test run charged,run 928,Windows+Edge,2,2,-4,470
+04:21:19,Test run charged,run 1007,Linux+Chrome,8,1,-8,462
+05:57:13,Test run charged,run 1389,Windows+Edge,6,2,-12,450
+09:04:22,Test run charged,run 2214,Linux+Chrome,1,1,-1,449
+09:36:25,Test run charged,run 2650,Linux+Chrome,7,1,-7,442
+09:47:38,Test run charged,run 2867,Windows+Edge,7,2,-14,428
+10:06:07,Test run charged,run 3112,Linux+Chrome,2,1,-2,426
+10:08:10,Test run charged,run 3013,Windows+Edge,19,2,-38,388
+10:31:47,Test run charged,run 3556,Linux+Chrome,2,1,-2,386
+11:37:15,Test run charged,run 5187,Linux+Chrome,2,1,-2,384
+11:41:11,Test run charged,run 5204,Linux+Chrome,5,1,-5,379
+16:23:34,Test run charged,run 7170,Linux+Chrome,15,1,-15,364
+20:50:00,Test run charged,run 8210,Linux+Chrome,9,1,-9,355
+22:10:35,Test run charged,run 8509,Linux+Chrome,4,1,-4,351
+day+1 00:08:37,Test run charged,run 8989,Linux+Chrome,13,1,-13,338

@@ -1,0 +1,16 @@
+# One Postgres per region. Tuned for a bulk-append ledger workload (the sim is the only client).
+services:
+  pg-east:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: rungrid, POSTGRES_PASSWORD: rungrid, POSTGRES_DB: east}
+    ports: ["5433:5432"]
+    command: ["postgres","-c","shared_buffers=1GB","-c","max_wal_size=8GB","-c","checkpoint_timeout=15min","-c","synchronous_commit=off","-c","max_connections=50"]
+    healthcheck: {test: ["CMD-SHELL","pg_isready -U rungrid -d east"], interval: 2s, timeout: 3s, retries: 30}
+    tmpfs: ["/var/lib/postgresql/data:size=6g"]
+  pg-west:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: rungrid, POSTGRES_PASSWORD: rungrid, POSTGRES_DB: west}
+    ports: ["5434:5432"]
+    command: ["postgres","-c","shared_buffers=1GB","-c","max_wal_size=8GB","-c","checkpoint_timeout=15min","-c","synchronous_commit=off","-c","max_connections=50"]
+    healthcheck: {test: ["CMD-SHELL","pg_isready -U rungrid -d west"], interval: 2s, timeout: 3s, retries: 30}
+    tmpfs: ["/var/lib/postgresql/data:size=6g"]

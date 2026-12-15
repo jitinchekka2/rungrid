@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Run Grid</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mute:#6b7385;--line:#e1e4ea;--run:#2f6fed;--free:#e6e9ef;--book:#e8890c;--quiet:#d9a400;--bad:#c62f2f;--ok:#1f9d57}
+*{box-sizing:border-box}body{margin:0;font:13px/1.35 -apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;gap:14px;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+h1{font-size:15px;margin:0}.clock{font:600 22px ui-monospace,Menlo,monospace}
+.pill{padding:3px 10px;border-radius:999px;font-weight:600;font-size:12px;color:#fff}
+.up{background:var(--ok)}.cut{background:var(--bad);animation:p 1s infinite}@keyframes p{50%{opacity:.55}}
+button{font:inherit;padding:4px 9px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}button:hover{background:#eef1f6}
+button.on{background:var(--ink);color:#fff}button.danger{border-color:#e8b4b4;color:var(--bad)}
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.bar span.l{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+main{padding:12px 16px;display:grid;gap:12px}
+.regions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.card h2{font-size:13px;margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.dead{background:#fdeaea;border-color:#e8b4b4}.warn{color:var(--bad);font-weight:600}
+.type{margin:6px 0}.type .n{display:flex;justify-content:space-between;font-size:12px}.type .n b{font-weight:600}
+.slots{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+.s{width:15px;height:15px;border-radius:3px;background:var(--free)}.s.r{background:var(--run)}.s.q{background:var(--quiet)}
+.s.b{outline:2px solid var(--book);outline-offset:-2px}.s.r.b{background:var(--run)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:2px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:500;font-size:11px;text-transform:uppercase}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}.small{font-size:12px;color:var(--mute)}
+.neg{color:var(--bad)}.pos{color:var(--ok)}.scroll{max-height:300px;overflow:auto}
+.legend span{display:inline-flex;align-items:center;gap:4px;margin-right:10px;font-size:11px;color:var(--mute)}.legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
+pre{margin:0;font:11.5px ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.audit li{margin:1px 0}.f{color:var(--bad)}
+</style></head><body>
+<header>
+ <h1>Run Grid</h1><div class="clock" id="clock">--:--:--</div>
+ <span class="pill up" id="link">LINK UP</span><span class="small" id="linkinfo"></span>
+ <div class="bar"><span class="l">speed</span>
+  <button data-sp="60">60×</button><button data-sp="300">300×</button><button data-sp="1200">1200×</button><button data-sp="6000">6000×</button><button id="pause">pause</button></div>
+ <div class="bar"><span class="l">jump</span>
+  <button data-j="30000">08:20</button><button data-j="37200">10:20</button><button data-j="46800">13:00</button><button data-j="50400">14:00</button></div>
+ <div class="bar"><span class="l">inject</span>
+  <button class="danger" id="cut">cut link</button><button id="heal">restore link</button>
+  <button class="danger" data-c='{"op":"kill-workers","region":0,"n":8}'>kill 8 workers East</button>
+  <button class="danger" data-c='{"op":"kill-workers","region":1,"n":8}'>West</button>
+  <button class="danger" data-c='{"op":"kill-region","region":0}'>kill East svc</button>
+  <button class="danger" data-c='{"op":"kill-region","region":1}'>West</button>
+  <button class="danger" data-c='{"op":"ledger","region":1,"n":1}'>West ledger down</button>
+  <button data-c='{"op":"ledger","region":1,"n":0}'>up</button></div>
+</header>
+<main>
+ <div class="card" id="totals"></div>
+ <div class="regions" id="regions"></div>
+ <div class="grid2">
+  <div class="card"><h2>Tenants: credits and holds <span class="small">(available = spendable now in that region's allowance; held = reserved for runs)</span></h2><div class="scroll" style="max-height:340px"><table id="tenants"></table></div></div>
+  <div class="card"><h2>Latest ledger entries <span class="small">(both regions)</span></h2><div class="scroll" style="max-height:340px"><table id="ledger"></table></div></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><h2>Events &amp; injected failures</h2><pre id="events"></pre></div>
+  <div class="card"><h2>End-of-day audit</h2><div id="audit" class="small">runs when the day has drained</div></div>
+ </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const post=o=>fetch('/api/cmd',{method:'POST',body:JSON.stringify(o)});
+document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>post({op:'speed',value:+b.dataset.sp}));
+document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>post({op:'jump',value:+b.dataset.j}));
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>post(JSON.parse(b.dataset.c)));
+$('pause').onclick=()=>post({op:'pause'});$('cut').onclick=()=>post({op:'partition',n:1});$('heal').onclick=()=>post({op:'partition',n:0});
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fmt=n=>Number(n).toLocaleString();
+function slot(s){let c='s';if(s.run){c+=' r';if(s.quiet>=70)c+=' q'}if(s.booked)c+=' b';
+ const t=s.run?`run ${s.run} ${s.tenant} est ${s.est}m, running ${Math.round(s.elapsed/60)}m, attempt ${s.attempt}${s.quiet>=70?', NO HEARTBEAT '+s.quiet+'s':''}`:(s.booked?`reserved by booking ${s.booked} (idle)`:'free');
+ return `<div class="${c}" title="${esc(t)}"></div>`}
+function region(r){
+ const types=r.types.map(t=>`<div class="type"><div class="n"><span>${t.name}</span><span><b>${t.busy}/${t.total}</b> busy · ${t.queued} queued</span></div><div class="slots">${t.slots.map(slot).join('')}</div></div>`).join('');
+ const q=r.queue.length?`<table><tr><th>run</th><th>tenant</th><th>type</th><th class=n>waited</th></tr>${r.queue.map(x=>`<tr><td>${x.run}</td><td>${x.tenant}${x.urgent?' <b title="aged: promoted past its plan">▲</b>':''}</td><td>${x.type}</td><td class=n>${Math.floor(x.waited/60)}m${String(x.waited%60).padStart(2,'0')}s</td></tr>`).join('')}</table>`:'<div class="small">queue empty</div>';
+ const bk=(r.bookings||[]).length?`<table><tr><th>booking</th><th>tenant</th><th>type</th><th class=n>slots</th><th>window</th><th>state</th></tr>${r.bookings.map(b=>`<tr><td>${b.id}</td><td>${b.tenant}</td><td>${b.type}</td><td class=n>${b.held||b.n}/${b.n} (${b.busy} busy)</td><td>${b.start.slice(0,5)}–${b.end.slice(0,5)}</td><td>${b.state}</td></tr>`).join('')}</table>`:'<div class="small">no bookings</div>';
+ const st=Object.entries(r.stats).map(([k,v])=>`${k} <b>${fmt(v)}</b>`).join(' · ');
+ const flags=(r.alive?'':'<span class="warn">SERVICE DOWN</span>')+(r.ledgerDown?' <span class="warn">LEDGER DOWN</span>':'')+(r.pendingEntries>0?` <span class="small">${fmt(r.pendingEntries)} entries not yet in database</span>`:'');
+ return `<div class="card ${r.alive?'':'dead'}"><h2>${r.name} ${flags}<span class="small">· ${r.running} running · ${r.queued} waiting for a slot · ${fmt(r.tenantBacklog)} held back by tenant limits</span></h2>${types}<h2 style="margin-top:10px">Queue (longest waiting)</h2>${q}<h2 style="margin-top:10px">Bookings</h2>${bk}<div class="small" style="margin-top:8px">${st}</div></div>`}
+async function tick(){
+ try{const s=await (await fetch('/api/state')).json();
+ $('clock').textContent=s.clock;$('link').textContent=s.link.up?'LINK UP':'LINK CUT';$('link').className='pill '+(s.link.up?'up':'cut');
+ $('linkinfo').textContent=(s.link.up?'regions can see each other':'regions cannot see each other since '+s.link.since)+' · cuts today: '+s.link.cuts;
+ document.querySelectorAll('[data-sp]').forEach(b=>b.classList.toggle('on',+b.dataset.sp===s.speed));$('pause').classList.toggle('on',s.paused);$('pause').textContent=s.paused?'resume':'pause';
+ const t=s.totals;$('totals').innerHTML=`<b>${fmt(t.submitted)}</b> runs submitted · <b>${fmt(t.accepted)}</b> accepted · refused: ${Object.keys(t.refused).length?Object.entries(t.refused).map(([k,v])=>k+' '+v).join(', '):'none'} · concurrency-limit breaches: <b class="${t.maxConcExcess?'warn':''}">${t.maxConcExcess}</b> `+`<span class="legend" style="float:right"><span><i style="background:var(--free)"></i>free</span><span><i style="background:var(--run)"></i>running</span><span><i style="background:var(--quiet)"></i>no heartbeat</span><span><i style="outline:2px solid var(--book);outline-offset:-2px"></i>booked</span></span>`;
+ $('regions').innerHTML=s.regions.map(region).join('');
+ $('tenants').innerHTML=`<tr><th>tenant</th><th>plan</th><th class=n>avail East</th><th class=n>avail West</th><th class=n>held</th><th class=n>spent</th><th class=n>running E+W / limit</th><th class=n>queued</th></tr>`+s.tenants.map(x=>`<tr><td>${x.name}</td><td>${x.plan}</td><td class="n ${x.availE<0?'neg':''}">${fmt(x.availE)}</td><td class="n ${x.availW<0?'neg':''}">${fmt(x.availW)}</td><td class=n>${fmt(x.holdE+x.holdW)}</td><td class=n>${fmt(x.spent)}</td><td class=n>${x.runE}+${x.runW} / ${x.limit} <span class="small">(allowance ${x.limitE}+${x.limitW})</span></td><td class=n>${x.queued}</td></tr>`).join('');
+ $('ledger').innerHTML=`<tr><th>time</th><th>reg</th><th>tenant</th><th>what</th><th>account</th><th class=n>credits</th><th>ref</th></tr>`+s.ledger.map(e=>`<tr><td>${e.t}</td><td>${e.region}</td><td>${e.tenant}</td><td>${esc(e.what)}${e.units?' ('+e.units+' min)':''}</td><td>${e.acct}</td><td class="n ${e.amount<0?'neg':'pos'}">${e.amount>0?'+':''}${fmt(e.amount)}</td><td>${e.ref}</td></tr>`).join('');
+ $('events').textContent=s.events.join('\n')+'\n\n'+s.regions.map(r=>r.name+' log:\n'+r.log.join('\n')).join('\n\n');
+ if(s.done){const a=await (await fetch('/api/audit')).json();if(a)$('audit').innerHTML=`<b class="${a.OK?'pos':'f'}">${a.OK?'ALL INVARIANTS HELD':'INVARIANT FAILED'}</b><ul class="audit">`+a.Passed.map(x=>'<li>✓ '+esc(x)).join('')+a.Failures.map(x=>'<li class=f>✗ '+esc(x)).join('')+'</ul>'}
+ }catch(e){}
+ setTimeout(tick,400)}
+tick();
+</script></body></html>

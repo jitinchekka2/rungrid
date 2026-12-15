@@ -1,0 +1,19 @@
+ABUSE: Use the concurrency limit twice: once per region
+  rules strained: R10 (each region keeps placing) + the concurrency limit (and so R3's fairness to others)
+  tenant: Free-003   seed: 1003
+  fix: A tenant's concurrency limit is a pool split between the regions as a lease; a region places only within its share. Spare share moves only while the regions can talk.
+
+                                                           BEFORE FIX      AFTER FIX
+  credits the tenant bought                                       500            500
+  credits the tenant was charged                                  488            356
+  credits spent beyond what it bought (R1)                          0              0
+  runs finished / stopped at 3x estimate                         76/0           60/0
+  minutes of grid time used by finished attempts                  452            329
+  minutes billed for runs                                         488            356
+  minutes run and never billed (lost attempts)                      0              0
+  most runs at once, both regions (limit 2)                         4              2
+  worst concurrency-limit excess, any tenant                       17              0
+  tenant-minutes spent above a concurrency limit                  539              0
+  end-of-day invariants                                        FAILED       all held
+    before-fix audit: R1 overspend: Free-007 spent 96 more than it bought
+    before-fix audit: concurrency limit exceeded by up to 17 runs (tenant total across regions)

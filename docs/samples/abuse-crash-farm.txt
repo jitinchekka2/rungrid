@@ -1,0 +1,19 @@
+ABUSE: Make your own test crash its host: the lost attempt is free, and so is the work it did
+  rules strained: R7 (a run we lose is restarted at no charge) + R8 (nobody gets minutes they did not pay for)
+  tenant: Free-002   seed: 1002
+  fix: Each tenant gets a free-restart quota (the larger of 3 or 3% of its admitted runs). Lost attempts beyond it are billed for the minutes they ran.
+
+                                                           BEFORE FIX      AFTER FIX
+  credits the tenant bought                                       500            500
+  credits the tenant was charged                                  408            488
+  credits spent beyond what it bought (R1)                          0              0
+  runs finished / stopped at 3x estimate                         17/0           11/0
+  minutes of grid time used by finished attempts                   93             63
+  minutes billed for runs                                         102            122
+  minutes run and never billed (lost attempts)                     87              8
+  most runs at once, both regions (limit 2)                         2              2
+  worst concurrency-limit excess, any tenant                       17              0
+  tenant-minutes spent above a concurrency limit                  555              0
+  end-of-day invariants                                        FAILED       all held
+    before-fix audit: R1 overspend: Free-010 spent 1 more than it bought
+    before-fix audit: concurrency limit exceeded by up to 17 runs (tenant total across regions)

@@ -1,0 +1,21 @@
+run,region,resource,first_seen,last_event,outcome,attempts,minutes_billed,credits_per_minute,credits_charged
+218,West,Windows+Edge,00:53:50,00:59:03,finished,1,6,2,12
+257,East,Linux+Chrome,01:08:48,01:15:36,finished,1,7,1,7
+308,East,Linux+Chrome,01:22:08,01:26:34,finished,1,5,1,5
+847,East,Linux+Chrome,03:34:59,03:36:44,finished,1,2,1,2
+866,East,macOS+Safari,03:40:14,03:50:14,"refused, not charged",0,0,4,0
+928,East,Windows+Edge,03:52:40,03:53:53,finished,1,2,2,4
+1007,West,Linux+Chrome,04:13:39,04:21:19,finished,1,8,1,8
+1389,East,Windows+Edge,05:51:57,05:57:13,finished,1,6,2,12
+2214,West,Linux+Chrome,09:03:28,09:04:22,finished,1,1,1,1
+2650,East,Linux+Chrome,09:27:34,09:36:25,finished,1,7,1,7
+2867,East,Windows+Edge,09:41:01,09:47:38,finished,1,7,2,14
+3013,East,Windows+Edge,09:49:59,10:08:10,finished,1,19,2,38
+3112,East,Linux+Chrome,09:55:37,10:06:07,finished,1,2,1,2
+3556,West,Linux+Chrome,10:21:20,10:31:47,finished,1,2,1,2
+5187,East,Linux+Chrome,11:27:53,11:37:15,finished,1,2,1,2
+5204,West,Linux+Chrome,11:28:40,11:41:11,finished,1,5,1,5
+7170,East,Linux+Chrome,16:09:28,16:23:34,finished,1,15,1,15
+8210,East,Linux+Chrome,20:41:26,20:50:00,finished,1,9,1,9
+8509,East,Linux+Chrome,22:06:42,22:10:35,finished,1,4,1,4
+8989,East,Linux+Chrome,23:56:31,day+1 00:08:37,finished,1,13,1,13

@@ -1,0 +1,81 @@
+EXPLAIN (ANALYZE, BUFFERS) on the East database after the scale-100 day (Postgres 16, read-side indexes built, ANALYZE run).
+
+entries: 4156293 rows, run_events: 1789206 rows
+
+== Q1 balance of every account, derived from the entries
+   (the audit after every day and the first step of crash recovery; reads the whole ledger)
+
+SELECT kind, node, acct_region, sum(amount) FROM entries GROUP BY 1,2,3
+
+  Finalize HashAggregate  (cost=91392.36..91841.06 rows=35896 width=40) (actual time=728.610..734.526 rows=47194 loops=1)
+    Group Key: kind, node, acct_region
+    Batches: 1  Memory Usage: 7953kB
+    Buffers: shared hit=47231
+    ->  Gather  (cost=82867.06..90494.96 rows=71792 width=40) (actual time=688.926..699.616 rows=99992 loops=1)
+          Workers Planned: 2
+          Workers Launched: 2
+          Buffers: shared hit=47231
+          ->  Partial HashAggregate  (cost=81867.06..82315.76 rows=35896 width=40) (actual time=681.109..685.556 rows=33331 loops=3)
+                Group Key: kind, node, acct_region
+                Batches: 1  Memory Usage: 7441kB
+                Buffers: shared hit=47231
+                Worker 0:  Batches: 1  Memory Usage: 5393kB
+                Worker 1:  Batches: 1  Memory Usage: 5393kB
+                ->  Parallel Seq Scan on entries  (cost=0.00..64549.03 rows=1731803 width=16) (actual time=0.007..136.589 rows=1385431 loops=3)
+                      Buffers: shared hit=47231
+  Planning:
+    Buffers: shared hit=16
+  Planning Time: 0.173 ms
+  Execution Time: 736.392 ms
+
+== Q2 one tenant's ledger lines (the statement)
+   (what finance reads; Enterprise-001 is the heaviest tenant type (about 32,000 ledger lines of 4.2 million))
+
+SELECT t, region, txn, kind, node, acct_region, amount, reason, ref, units FROM entries WHERE tenant=$1 ORDER BY t, txn, kind, node
+
+  Sort  (cost=45860.04..45931.74 rows=28679 width=44) (actual time=18.297..19.296 rows=32288 loops=1)
+    Sort Key: t, txn, kind, node
+    Sort Method: quicksort  Memory: 3543kB
+    Buffers: shared hit=9232 read=55
+    ->  Bitmap Heap Scan on entries  (cost=422.69..43736.69 rows=28679 width=44) (actual time=2.217..12.672 rows=32288 loops=1)
+          Recheck Cond: (tenant = 1)
+          Heap Blocks: exact=9232
+          Buffers: shared hit=9232 read=55
+          ->  Bitmap Index Scan on entries_tenant_t  (cost=0.00..415.52 rows=28679 width=0) (actual time=1.417..1.417 rows=32288 loops=1)
+                Index Cond: (tenant = 1)
+                Buffers: shared read=55
+  Planning:
+    Buffers: shared hit=17
+  Planning Time: 0.117 ms
+  Execution Time: 20.403 ms
+
+== Q3 latest state of every live run (crash recovery)
+   (rebuilds a region's queue, running set and bookings after the service dies)
+
+SELECT run,t,state,attempt,tenant,node,typ,est,hold,slot,epoch FROM (
+			   SELECT DISTINCT ON (run) run,t,state,attempt,tenant,node,typ,est,hold,slot,epoch FROM run_events WHERE region=0 ORDER BY run, seq DESC) x
+			 WHERE state IN (2,3,10)
+
+  Subquery Scan on x  (cost=0.64..174294.93 rows=8877 width=46) (actual time=1082.271..1082.272 rows=0 loops=1)
+    Filter: (x.state = ANY ('{2,3,10}'::integer[]))
+    Rows Removed by Filter: 585438
+    Buffers: shared hit=1610273 read=6858
+    ->  Unique  (cost=0.64..166158.03 rows=591774 width=54) (actual time=4.618..1040.490 rows=585438 loops=1)
+          Buffers: shared hit=1610273 read=6858
+          ->  Incremental Sort  (cost=0.64..161685.02 rows=1789206 width=54) (actual time=4.617..906.614 rows=1789206 loops=1)
+                Sort Key: run_events.run, run_events.seq DESC
+                Presorted Key: run_events.run
+                Full-sort Groups: 54171  Sort Method: quicksort  Average Memory: 27kB  Peak Memory: 27kB
+                Buffers: shared hit=1610273 read=6858
+                ->  Index Scan using run_events_run on run_events  (cost=0.43..113204.80 rows=1789206 width=54) (actual time=4.578..608.772 rows=1789206 loops=1)
+                      Filter: (region = 0)
+                      Buffers: shared hit=1610273 read=6858
+  Planning:
+    Buffers: shared hit=38
+  Planning Time: 0.187 ms
+  JIT:
+    Functions: 9
+    Options: Inlining false, Optimization false, Expressions true, Deforming true
+    Timing: Generation 0.350 ms, Inlining 0.000 ms, Optimization 0.208 ms, Emission 4.328 ms, Total 4.886 ms
+  Execution Time: 1082.691 ms
+

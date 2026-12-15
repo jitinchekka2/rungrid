@@ -1,0 +1,19 @@
+ABUSE: Lowball the estimate, run long, spend credits you do not have
+  rules strained: R2 (a running test is never killed for billing) + R1 (never spend more than you have)
+  tenant: Team-001   seed: 1001
+  fix: Hold is raised to 3x the estimate before a run is placed (credits must be there or the run waits); a run is stopped at 3x its own estimate.
+
+                                                           BEFORE FIX      AFTER FIX
+  credits the tenant bought                                     20000          20000
+  credits the tenant was charged                                21200           8700
+  credits spent beyond what it bought (R1)                       1200              0
+  runs finished / stopped at 3x estimate                        106/0        290/290
+  minutes of grid time used by finished attempts                 2120            870
+  minutes billed for runs                                        2120            870
+  minutes run and never billed (lost attempts)                     30              9
+  most runs at once, both regions (limit 8)                         4              4
+  worst concurrency-limit excess, any tenant                       16              0
+  tenant-minutes spent above a concurrency limit                  578              0
+  end-of-day invariants                                        FAILED       all held
+    before-fix audit: R1 overspend: Team-001 spent 1200 more than it bought
+    before-fix audit: concurrency limit exceeded by up to 16 runs (tenant total across regions)

@@ -1,0 +1,22 @@
+Large day measurement (make big)
+machine: Apple M1 Pro, 10 cores, 16 GB, macOS 27.0.1, Go go1.27.1, Postgres 16 (Docker Desktop, tmpfs, unlogged)
+command: ./bin/rungrid day --seed 42 --scale 100   (/usr/bin/time -l; run 1 of 3 shown)
+three runs: simulation 40.19 / 39.06 / 39.10 s, whole process 44.67 / 42.79 / 43.41 s, peak RSS 366 / 337 / 359 MB; output identical apart from wall time
+wall 40.194434541s  sim-end 100200  runs 900000
+       44.67 real        19.67 user        15.58 sys
+           366018560  maximum resident set size
+East ledger: posted=4156520 maxSpoolWhileDown=0
+West ledger: posted=2271364 maxSpoolWhileDown=8541
+  PASS I1 East: every posting sums to zero
+  PASS I5 East: every cached balance equals the sum of its entries (47194 accounts)
+  PASS I1 West: every posting sums to zero
+  PASS I5 West: every cached balance equals the sum of its entries (47521 accounts)
+  PASS I2 credits conserved: purchased = spent + held + in leases across both regions (global sum 0)
+  PASS I4 concurrency allowance conserved across regions
+  PASS I3 every tenant's credits net to zero across its budgets and both regions
+  PASS R1 no tenant spent more than it bought (max overspend 0)
+  PASS I6 every hold settled or released: open holds 0
+  PASS R5 billed minutes in the ledger equal minutes the regions metered (5842571)
+  PASS R4 longest wait for capacity before start: 599s (promise 600s)
+  PASS R9 every booked slot was free at its window start (100 bookings)
+  PASS concurrency limit never exceeded across both regions

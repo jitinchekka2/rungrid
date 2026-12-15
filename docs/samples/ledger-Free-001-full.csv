@@ -1,0 +1,154 @@
+time,region,posting,what happened,account,run_or_booking,minutes,credits,credits_not_yet_used_after
+00:00:00,East,13,Credits purchased,SOURCE,,0,-325,325
+00:00:00,East,13,Organisation budget allocated to project,LEASE East Free-001/p1,,0,325,325
+00:00:00,East,14,,CONC_SOURCE,,1,-1,325
+00:00:00,East,14,,CONC,,1,1,325
+00:00:00,West,13,Credits purchased,SOURCE,,0,-175,500
+00:00:00,West,13,Organisation budget allocated to project,LEASE West Free-001/p1,,0,175,500
+00:00:00,West,14,,CONC_SOURCE,,1,-1,500
+00:00:00,West,14,,CONC,,1,1,500
+00:53:50,West,337,Credits held for run (estimate),LEASE West Free-001/p1,run 218,0,-28,500
+00:53:50,West,337,Credits held for run (estimate),HOLD West Free-001/p1,run 218,0,28,500
+00:53:50,West,338,Credits held for run (estimate),LEASE West Free-001/p1,run 218,0,-56,500
+00:53:50,West,338,Credits held for run (estimate),HOLD West Free-001/p1,run 218,0,56,500
+00:59:03,West,356,Unused part of hold released,LEASE West Free-001/p1,run 218,6,72,500
+00:59:03,West,356,Metered minutes charged,HOLD West Free-001/p1,run 218,6,-84,500
+00:59:03,West,356,Metered minutes charged,REVENUE Free-001/p1,run 218,6,12,488
+01:08:48,East,594,Credits held for run (estimate),LEASE East Free-001/p1,run 257,0,-14,488
+01:08:48,East,594,Credits held for run (estimate),HOLD East Free-001/p1,run 257,0,14,488
+01:08:48,East,595,Credits held for run (estimate),LEASE East Free-001/p1,run 257,0,-28,488
+01:08:48,East,595,Credits held for run (estimate),HOLD East Free-001/p1,run 257,0,28,488
+01:15:36,East,631,Unused part of hold released,LEASE East Free-001/p1,run 257,7,35,488
+01:15:36,East,631,Metered minutes charged,HOLD East Free-001/p1,run 257,7,-42,488
+01:15:36,East,631,Metered minutes charged,REVENUE Free-001/p1,run 257,7,7,481
+01:22:08,East,683,Credits held for run (estimate),LEASE East Free-001/p1,run 308,0,-7,481
+01:22:08,East,683,Credits held for run (estimate),HOLD East Free-001/p1,run 308,0,7,481
+01:22:08,East,684,Credits held for run (estimate),LEASE East Free-001/p1,run 308,0,-14,481
+01:22:08,East,684,Credits held for run (estimate),HOLD East Free-001/p1,run 308,0,14,481
+01:26:34,East,722,Unused part of hold released,LEASE East Free-001/p1,run 308,5,16,481
+01:26:34,East,722,Metered minutes charged,HOLD East Free-001/p1,run 308,5,-21,481
+01:26:34,East,722,Metered minutes charged,REVENUE Free-001/p1,run 308,5,5,476
+03:34:59,East,1712,Credits held for run (estimate),LEASE East Free-001/p1,run 847,0,-5,476
+03:34:59,East,1712,Credits held for run (estimate),HOLD East Free-001/p1,run 847,0,5,476
+03:34:59,East,1713,Credits held for run (estimate),LEASE East Free-001/p1,run 847,0,-10,476
+03:34:59,East,1713,Credits held for run (estimate),HOLD East Free-001/p1,run 847,0,10,476
+03:36:44,East,1725,Unused part of hold released,LEASE East Free-001/p1,run 847,2,13,476
+03:36:44,East,1725,Metered minutes charged,HOLD East Free-001/p1,run 847,2,-15,476
+03:36:44,East,1725,Metered minutes charged,REVENUE Free-001/p1,run 847,2,2,474
+03:40:14,East,1747,Credits held for run (estimate),LEASE East Free-001/p1,run 866,0,-272,474
+03:40:14,East,1747,Credits held for run (estimate),HOLD East Free-001/p1,run 866,0,272,474
+03:50:14,East,1853,"Hold returned, run not charged",LEASE East Free-001/p1,run 866,0,272,474
+03:50:14,East,1853,"Hold returned, run not charged",HOLD East Free-001/p1,run 866,0,-272,474
+03:52:40,East,1881,Credits held for run (estimate),LEASE East Free-001/p1,run 928,0,-2,474
+03:52:40,East,1881,Credits held for run (estimate),HOLD East Free-001/p1,run 928,0,2,474
+03:52:40,East,1882,Credits held for run (estimate),LEASE East Free-001/p1,run 928,0,-4,474
+03:52:40,East,1882,Credits held for run (estimate),HOLD East Free-001/p1,run 928,0,4,474
+03:53:53,East,1892,Unused part of hold released,LEASE East Free-001/p1,run 928,2,2,474
+03:53:53,East,1892,Metered minutes charged,HOLD East Free-001/p1,run 928,2,-6,474
+03:53:53,East,1892,Metered minutes charged,REVENUE Free-001/p1,run 928,2,4,470
+04:13:39,West,1194,Credits held for run (estimate),LEASE West Free-001/p1,run 1007,0,-12,470
+04:13:39,West,1194,Credits held for run (estimate),HOLD West Free-001/p1,run 1007,0,12,470
+04:13:39,West,1195,Credits held for run (estimate),LEASE West Free-001/p1,run 1007,0,-24,470
+04:13:39,West,1195,Credits held for run (estimate),HOLD West Free-001/p1,run 1007,0,24,470
+04:21:19,West,1231,Unused part of hold released,LEASE West Free-001/p1,run 1007,8,28,470
+04:21:19,West,1231,Metered minutes charged,HOLD West Free-001/p1,run 1007,8,-36,470
+04:21:19,West,1231,Metered minutes charged,REVENUE Free-001/p1,run 1007,8,8,462
+05:51:57,East,2790,Credits held for run (estimate),LEASE East Free-001/p1,run 1389,0,-6,462
+05:51:57,East,2790,Credits held for run (estimate),HOLD East Free-001/p1,run 1389,0,6,462
+05:51:57,East,2791,Credits held for run (estimate),LEASE East Free-001/p1,run 1389,0,-12,462
+05:51:57,East,2791,Credits held for run (estimate),HOLD East Free-001/p1,run 1389,0,12,462
+05:57:13,East,2834,Unused part of hold released,LEASE East Free-001/p1,run 1389,6,6,462
+05:57:13,East,2834,Metered minutes charged,HOLD East Free-001/p1,run 1389,6,-18,462
+05:57:13,East,2834,Metered minutes charged,REVENUE Free-001/p1,run 1389,6,12,450
+09:03:28,West,2482,Credits held for run (estimate),LEASE West Free-001/p1,run 2214,0,-1,450
+09:03:28,West,2482,Credits held for run (estimate),HOLD West Free-001/p1,run 2214,0,1,450
+09:03:28,West,2483,Credits held for run (estimate),LEASE West Free-001/p1,run 2214,0,-2,450
+09:03:28,West,2483,Credits held for run (estimate),HOLD West Free-001/p1,run 2214,0,2,450
+09:04:22,West,2491,Unused part of hold released,LEASE West Free-001/p1,run 2214,1,2,450
+09:04:22,West,2491,Metered minutes charged,HOLD West Free-001/p1,run 2214,1,-3,450
+09:04:22,West,2491,Metered minutes charged,REVENUE Free-001/p1,run 2214,1,1,449
+09:27:34,East,5062,Credits held for run (estimate),LEASE East Free-001/p1,run 2650,0,-19,449
+09:27:34,East,5062,Credits held for run (estimate),HOLD East Free-001/p1,run 2650,0,19,449
+09:30:05,East,5135,Credits held for run (estimate),LEASE East Free-001/p1,run 2650,0,-38,449
+09:30:05,East,5135,Credits held for run (estimate),HOLD East Free-001/p1,run 2650,0,38,449
+09:36:25,East,5272,Unused part of hold released,LEASE East Free-001/p1,run 2650,7,50,449
+09:36:25,East,5272,Metered minutes charged,HOLD East Free-001/p1,run 2650,7,-57,449
+09:36:25,East,5272,Metered minutes charged,REVENUE Free-001/p1,run 2650,7,7,442
+09:41:01,East,5375,Credits held for run (estimate),LEASE East Free-001/p1,run 2867,0,-12,442
+09:41:01,East,5375,Credits held for run (estimate),HOLD East Free-001/p1,run 2867,0,12,442
+09:41:01,East,5376,Credits held for run (estimate),LEASE East Free-001/p1,run 2867,0,-24,442
+09:41:01,East,5376,Credits held for run (estimate),HOLD East Free-001/p1,run 2867,0,24,442
+09:47:38,East,5538,Unused part of hold released,LEASE East Free-001/p1,run 2867,7,22,442
+09:47:38,East,5538,Metered minutes charged,HOLD East Free-001/p1,run 2867,7,-36,442
+09:47:38,East,5538,Metered minutes charged,REVENUE Free-001/p1,run 2867,7,14,428
+09:49:59,East,5579,Credits held for run (estimate),LEASE East Free-001/p1,run 3013,0,-56,428
+09:49:59,East,5579,Credits held for run (estimate),HOLD East Free-001/p1,run 3013,0,56,428
+09:49:59,East,5580,Credits held for run (estimate),LEASE East Free-001/p1,run 3013,0,-112,428
+09:49:59,East,5580,Credits held for run (estimate),HOLD East Free-001/p1,run 3013,0,112,428
+09:55:37,East,5688,Credits held for run (estimate),LEASE East Free-001/p1,run 3112,0,-3,428
+09:55:37,East,5688,Credits held for run (estimate),HOLD East Free-001/p1,run 3112,0,3,428
+09:56:00,East,5696,,CONC,,1,1,428
+09:56:00,East,5696,,CONC_TRANSFER,,1,-1,428
+09:56:00,West,3181,,CONC,,1,-1,428
+09:56:00,West,3181,,CONC_TRANSFER,,1,1,428
+10:04:10,East,5921,Credits held for run (estimate),LEASE East Free-001/p1,run 3112,0,-6,428
+10:04:10,East,5921,Credits held for run (estimate),HOLD East Free-001/p1,run 3112,0,6,428
+10:06:07,East,5973,Unused part of hold released,LEASE East Free-001/p1,run 3112,2,7,428
+10:06:07,East,5973,Metered minutes charged,HOLD East Free-001/p1,run 3112,2,-9,428
+10:06:07,East,5973,Metered minutes charged,REVENUE Free-001/p1,run 3112,2,2,426
+10:08:10,East,6007,Unused part of hold released,LEASE East Free-001/p1,run 3013,19,130,426
+10:08:10,East,6007,Metered minutes charged,HOLD East Free-001/p1,run 3013,19,-168,426
+10:08:10,East,6007,Metered minutes charged,REVENUE Free-001/p1,run 3013,19,38,388
+10:21:20,West,3566,Credits held for run (estimate),LEASE West Free-001/p1,run 3556,0,-3,388
+10:21:20,West,3566,Credits held for run (estimate),HOLD West Free-001/p1,run 3556,0,3,388
+10:22:00,East,6302,,CONC,,1,-1,388
+10:22:00,East,6302,,CONC_TRANSFER,,1,1,388
+10:22:00,West,3580,,CONC,,1,1,388
+10:22:00,West,3580,,CONC_TRANSFER,,1,-1,388
+10:30:05,West,3723,Credits held for run (estimate),LEASE West Free-001/p1,run 3556,0,-6,388
+10:30:05,West,3723,Credits held for run (estimate),HOLD West Free-001/p1,run 3556,0,6,388
+10:31:47,West,3755,Unused part of hold released,LEASE West Free-001/p1,run 3556,2,7,388
+10:31:47,West,3755,Metered minutes charged,HOLD West Free-001/p1,run 3556,2,-9,388
+10:31:47,West,3755,Metered minutes charged,REVENUE Free-001/p1,run 3556,2,2,386
+11:27:53,East,8023,Credits held for run (estimate),LEASE East Free-001/p1,run 5187,0,-2,386
+11:27:53,East,8023,Credits held for run (estimate),HOLD East Free-001/p1,run 5187,0,2,386
+11:28:40,West,4725,Credits held for run (estimate),LEASE West Free-001/p1,run 5204,0,-9,386
+11:28:40,West,4725,Credits held for run (estimate),HOLD West Free-001/p1,run 5204,0,9,386
+11:35:53,East,8230,Credits held for run (estimate),LEASE East Free-001/p1,run 5187,0,-4,386
+11:35:53,East,8230,Credits held for run (estimate),HOLD East Free-001/p1,run 5187,0,4,386
+11:37:05,West,4835,Credits held for run (estimate),LEASE West Free-001/p1,run 5204,0,-18,386
+11:37:05,West,4835,Credits held for run (estimate),HOLD West Free-001/p1,run 5204,0,18,386
+11:37:15,East,8252,Unused part of hold released,LEASE East Free-001/p1,run 5187,2,4,386
+11:37:15,East,8252,Metered minutes charged,HOLD East Free-001/p1,run 5187,2,-6,386
+11:37:15,East,8252,Metered minutes charged,REVENUE Free-001/p1,run 5187,2,2,384
+11:41:11,West,4887,Unused part of hold released,LEASE West Free-001/p1,run 5204,5,22,384
+11:41:11,West,4887,Metered minutes charged,HOLD West Free-001/p1,run 5204,5,-27,384
+11:41:11,West,4887,Metered minutes charged,REVENUE Free-001/p1,run 5204,5,5,379
+16:09:28,East,11855,Credits held for run (estimate),LEASE East Free-001/p1,run 7170,0,-9,379
+16:09:28,East,11855,Credits held for run (estimate),HOLD East Free-001/p1,run 7170,0,9,379
+16:09:28,East,11856,Credits held for run (estimate),LEASE East Free-001/p1,run 7170,0,-18,379
+16:09:28,East,11856,Credits held for run (estimate),HOLD East Free-001/p1,run 7170,0,18,379
+16:23:34,East,11994,Unused part of hold released,LEASE East Free-001/p1,run 7170,15,12,379
+16:23:34,East,11994,Metered minutes charged,HOLD East Free-001/p1,run 7170,15,-27,379
+16:23:34,East,11994,Metered minutes charged,REVENUE Free-001/p1,run 7170,15,15,364
+20:41:26,East,14567,Credits held for run (estimate),LEASE East Free-001/p1,run 8210,0,-8,364
+20:41:26,East,14567,Credits held for run (estimate),HOLD East Free-001/p1,run 8210,0,8,364
+20:41:26,East,14568,Credits held for run (estimate),LEASE East Free-001/p1,run 8210,0,-16,364
+20:41:26,East,14568,Credits held for run (estimate),HOLD East Free-001/p1,run 8210,0,16,364
+20:50:00,East,14671,Unused part of hold released,LEASE East Free-001/p1,run 8210,9,15,364
+20:50:00,East,14671,Metered minutes charged,HOLD East Free-001/p1,run 8210,9,-24,364
+20:50:00,East,14671,Metered minutes charged,REVENUE Free-001/p1,run 8210,9,9,355
+22:06:42,East,15452,Credits held for run (estimate),LEASE East Free-001/p1,run 8509,0,-3,355
+22:06:42,East,15452,Credits held for run (estimate),HOLD East Free-001/p1,run 8509,0,3,355
+22:06:42,East,15453,Credits held for run (estimate),LEASE East Free-001/p1,run 8509,0,-6,355
+22:06:42,East,15453,Credits held for run (estimate),HOLD East Free-001/p1,run 8509,0,6,355
+22:10:35,East,15498,Unused part of hold released,LEASE East Free-001/p1,run 8509,4,5,355
+22:10:35,East,15498,Metered minutes charged,HOLD East Free-001/p1,run 8509,4,-9,355
+22:10:35,East,15498,Metered minutes charged,REVENUE Free-001/p1,run 8509,4,4,351
+23:56:31,East,16631,Credits held for run (estimate),LEASE East Free-001/p1,run 8989,0,-14,351
+23:56:31,East,16631,Credits held for run (estimate),HOLD East Free-001/p1,run 8989,0,14,351
+23:56:31,East,16632,Credits held for run (estimate),LEASE East Free-001/p1,run 8989,0,-28,351
+23:56:31,East,16632,Credits held for run (estimate),HOLD East Free-001/p1,run 8989,0,28,351
+day+1 00:08:37,East,16702,Unused part of hold released,LEASE East Free-001/p1,run 8989,13,29,351
+day+1 00:08:37,East,16702,Metered minutes charged,HOLD East Free-001/p1,run 8989,13,-42,351
+day+1 00:08:37,East,16702,Metered minutes charged,REVENUE Free-001/p1,run 8989,13,13,338

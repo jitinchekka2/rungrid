@@ -1,0 +1,29 @@
+wall 41.590726875s  sim-end 100200  runs 900000
+East: {Submitted:585549 Admitted:585344 Started:594472 Done:582577 TimedOut:0 Lost:11895 Preempted:5 Failed:2 Refused:[0 205 0 0 0 0 1790 0 0 1014] Stale:4325 Dup:15623 WaitMax:599 WaitSum:28232899 TenantWaitMax:34507 WaitN:594472 AbsorbedMin:37473 BilledMin:3782495 BookedMin:13333 Restarts:11898 BilledLost:91 OverrunDebtMax:0 CrashLost:227 Pulls:2023 PullCredits:178600}
+West: {Submitted:314404 Admitted:314336 Started:320942 Done:313967 TimedOut:0 Lost:6971 Preempted:0 Failed:1 Refused:[0 68 0 0 0 0 96 0 0 254] Stale:2484 Dup:8500 WaitMax:599 WaitSum:17351464 TenantWaitMax:41635 WaitN:320942 AbsorbedMin:21411 BilledMin:2060438 BookedMin:0 Restarts:6970 BilledLost:444 OverrunDebtMax:0 CrashLost:107 Pulls:2728 PullCredits:360240}
+outcomes: [899680 202 0 0 118 0 0 0 0 0]
+  EVENT 10:30:00  LINK CUT: regions cannot see each other
+  EVENT 10:40:00  LINK RESTORED: regions reconnect
+  EVENT 11:05:00  KILL 800 workers in East
+  EVENT 11:05:00  KILL 800 workers in West
+  EVENT 13:00:00  KILL East service: memory lost, restarting in 360s
+  EVENT 13:06:00  East service restarted: state rebuilt from ledger
+  EVENT 14:00:00  LEDGER DOWN in West: placement continues, postings spool locally
+  EVENT 14:05:00  KILL West service: memory lost, restarting in 120s
+  EVENT 14:15:00  LEDGER UP in West: spool drains
+  EVENT 14:15:00  West service restarted: state rebuilt from ledger
+East ledger: posted=4156520 maxSpoolWhileDown=0
+West ledger: posted=2271364 maxSpoolWhileDown=8541
+  PASS I1 East: every posting sums to zero
+  PASS I5 East: every cached balance equals the sum of its entries (47194 accounts)
+  PASS I1 West: every posting sums to zero
+  PASS I5 West: every cached balance equals the sum of its entries (47521 accounts)
+  PASS I2 credits conserved: purchased = spent + held + in leases across both regions (global sum 0)
+  PASS I4 concurrency allowance conserved across regions
+  PASS I3 every tenant's credits net to zero across its budgets and both regions
+  PASS R1 no tenant spent more than it bought (max overspend 0)
+  PASS I6 every hold settled or released: open holds 0
+  PASS R5 billed minutes in the ledger equal minutes the regions metered (5842571)
+  PASS R4 longest wait for capacity before start: 599s (promise 600s)
+  PASS R9 every booked slot was free at its window start (100 bookings)
+  PASS concurrency limit never exceeded across both regions
