@@ -132,7 +132,7 @@ func (w *World) Snapshot(maxTenants int) *Snapshot {
 		pe, _ := r.led.Pending()
 		rv.Pending = pe
 		for t := ResType(0); t < NTypes; t++ {
-			tv := TypeView{Name: t.String(), Total: len(r.slots[t]), Busy: r.busy[t]}
+			tv := TypeView{Name: t.String(), Total: len(r.slots[t]), Busy: r.busy[t], Slots: []SlotView{}}
 			for c := 0; c < 4; c++ {
 				tv.Queued += r.heaps[t][c].live
 			}
@@ -160,6 +160,7 @@ func (w *World) Snapshot(maxTenants int) *Snapshot {
 			}
 		}
 		rv.Queue = r.topQueue(12)
+		rv.Bookings = []BookingView{}
 		for _, b := range r.bookings {
 			if b.State == ledger.RBookingDone && now-b.End > 3600 {
 				continue
@@ -183,6 +184,7 @@ func (w *World) Snapshot(maxTenants int) *Snapshot {
 		s.Regions = append(s.Regions, rv)
 	}
 	s.Tenants = w.tenantViews(maxTenants)
+	s.Ledger = []LedgerView{}
 	var rec []ledger.Entry
 	for _, r := range w.Regions {
 		rec = append(rec, r.led.Recent(14)...)
@@ -199,13 +201,13 @@ func (w *World) Snapshot(maxTenants int) *Snapshot {
 
 func tail(a []string, n int) []string {
 	if len(a) <= n {
-		return append([]string(nil), a...)
+		return append([]string{}, a...)
 	}
-	return append([]string(nil), a[len(a)-n:]...)
+	return append([]string{}, a[len(a)-n:]...)
 }
 
 func (r *Region) topQueue(n int) []QueueView {
-	var out []QueueView
+	out := []QueueView{}
 	now := r.now()
 	for c := 0; c < 4 && len(out) < n; c++ {
 		for t := ResType(0); t < NTypes; t++ {
@@ -232,7 +234,7 @@ func (r *Region) topQueue(n int) []QueueView {
 }
 
 func (w *World) tenantViews(maxN int) []TenantView {
-	var all []TenantView
+	all := []TenantView{}
 	for _, t := range w.Dir.Tenants {
 		tv := TenantView{Name: t.Name, Plan: t.Plan.String(), Limit: Plans[t.Plan].Conc}
 		for _, r := range w.Regions {
