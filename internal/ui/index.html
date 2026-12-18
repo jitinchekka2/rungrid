@@ -85,7 +85,7 @@ async function tick(){
  $('ledger').innerHTML=`<tr><th>time</th><th>reg</th><th>tenant</th><th>what</th><th>account</th><th class=n>credits</th><th>ref</th></tr>`+s.ledger.map(e=>`<tr><td>${e.t}</td><td>${e.region}</td><td>${e.tenant}</td><td>${esc(e.what)}${e.units?' ('+e.units+' min)':''}</td><td>${e.acct}</td><td class="n ${e.amount<0?'neg':'pos'}">${e.amount>0?'+':''}${fmt(e.amount)}</td><td>${e.ref}</td></tr>`).join('');
  $('events').textContent=s.events.join('\n')+'\n\n'+s.regions.map(r=>r.name+' log:\n'+r.log.join('\n')).join('\n\n');
  if(s.done){const a=await (await fetch('/api/audit')).json();if(a)$('audit').innerHTML=`<b class="${a.OK?'pos':'f'}">${a.OK?'ALL INVARIANTS HELD':'INVARIANT FAILED'}</b><ul class="audit">`+a.Passed.map(x=>'<li>✓ '+esc(x)).join('')+a.Failures.map(x=>'<li class=f>✗ '+esc(x)).join('')+'</ul>'}
- }catch(e){}
+ }catch(e){console.error('render failed',e)}
  setTimeout(tick,400)}
 tick();
 </script></body></html>
